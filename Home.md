@@ -23,9 +23,12 @@ The significant pin connections are:
 RED  +5v -- Connect to LED PSU
 BLUE GND -- Connect to LED PSU and to pin 25 on Pi
 GREEN CLK (clock) (pin 23 - SCLK)
-YELLOW SDI (data) (pin 19 - SPI MOSI)```
+YELLOW SDI (data) (pin 19 - SPI MOSI)
+```
 
 Plan on powering the LEDs from their own power supply, the grounds for the Pi and the LEDs will be tied together but the power lines will be separate. Need to install the driver for the SPI 
 
-```sudo modprobe spi_bcm2708
-sudo chown `id -u`.`id -g` /dev/spidev0.*```
+```
+sudo modprobe spi_bcm2708
+sudo chown `id -u`.`id -g` /dev/spidev0.*
+```
