@@ -32,3 +32,7 @@ Plan on powering the LEDs from their own power supply, the grounds for the Pi an
 sudo modprobe spi_bcm2708
 sudo chown `id -u`.`id -g` /dev/spidev0.*
 ```
+
+# Power
+
+There are 3 strands of 25 12 mm LEDs, 60 mA per LED maximum, 4.5A when all 75 are lit full on white. The PSU is 5V 10A.
