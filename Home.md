@@ -60,3 +60,5 @@ There are 3 strands of 25 12 mm LEDs, 60 mA per LED maximum, 4.5A when all 75 ar
 # Host
 
 The initial plan is to run this on music-player, which is the PI-4. Maybe, if there is enough CPU a sound-to-light can be run.
+
+Use this from Adafruit: [https://github.com/adafruit/Adafruit_CircuitPython_WS2801](https://github.com/adafruit/Adafruit_CircuitPython_WS2801)
