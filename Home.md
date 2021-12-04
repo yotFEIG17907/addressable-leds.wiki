@@ -28,6 +28,25 @@ YELLOW SDI (data) (pin 19 - SPI MOSI)
 
 Plan on powering the LEDs from their own power supply, the grounds for the Pi and the LEDs will be tied together but the power lines will be separate. Need to install the driver for the SPI 
 
+I made up a JST-4 male to connect to one end of the chain of LEDs, over the years I purchased multiple strands, the wire colors are the same but the way they are connected to the plug is different.
+
+On one end, female JST-4:
+ * yellow, green, blue, orange
+
+On the other end, male JST-4, 
+ * blue, green, yellow, red
+
+Hopefully, the colors mean the same thing and red == orange, I have used the strands like this before and they worked.
+
+I made up a JST-4 male pre-wired connector and solder jumpers for the PI and another cable for the power
+
+| LED colors | JST-4 Connector | PSU Socket | PI Jumpers |
+| - | - | - | - |
+| RED +5v | Black | Black with White Stripe | n/c |
+| BLUE Gnd | Blue | Black | Black |
+| YELLOW Sdi | RED | n/c | Yellow |
+| GREEN Clk | Green | n/c | Green |
+
 ```
 sudo modprobe spi_bcm2708
 sudo chown `id -u`.`id -g` /dev/spidev0.*
