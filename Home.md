@@ -40,13 +40,14 @@ Hopefully, the colors mean the same thing and red == orange, I have used the str
 
 I made up a JST-4 male pre-wired connector and solder jumpers for the PI and another cable for the power
 
-| LED colors | JST-4 Connector | PSU Socket | PI Jumpers |
-| - | - | - | - |
-| RED +5v | Black | Black with White Stripe | n/c |
-| BLUE Gnd | Blue | Black | Black |
-| YELLOW Sdi | RED | n/c | Yellow |
-| GREEN Clk | Green | n/c | Green |
+| LED colors | JST-4 Connector | PSU Socket | PI Jumpers | PI |
+| - | - | - | - | - |
+| RED +5v | Black | Black with White Stripe | n/c | n/c |
+| BLUE Gnd | Blue | Black | Black | Pin 25 |
+| GREEN CLK | Green | n/c | Green | Pin 23 SCLK |
+| YELLOW SDI | RED | n/c | Yellow | Pin 19 MOSI |
 
+For the Java version of this I used this driver in the PI
 ```
 sudo modprobe spi_bcm2708
 sudo chown `id -u`.`id -g` /dev/spidev0.*
