@@ -98,3 +98,8 @@ also works.
 Problems:
 * Initially had the wrong pin names in the script, nothing lit. I checked all the wiring and the colors, and was about to put an 
 oscilloscope on the outputs to check for signal when I stumbled across the correct names for the SCLK and MOSI pins and it worked.
+
+# Sound to Light
+
+Useful Links:
+* [https://jared.geek.nz/2013/jan/sound-reactive-led-lights](https://jared.geek.nz/2013/jan/sound-reactive-led-lights)
