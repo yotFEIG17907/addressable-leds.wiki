@@ -69,11 +69,32 @@ pip3 install adafruit-circuitpython-lis3dh
 sudo pip3 install adafruit-circuitpython-ws2801
 ```
 
-Then I tried this script:
+Then I tried this script, and it worked!! Had issue at first finding out what fields on board to use for the clock and data pins.
+
 ```python
 import board
+import time
 import adafruit_ws2801
 
-leds = adafruit_ws2801.WS2801(board.D2, board.D0, 25)
-leds.fill((0x80, 0, 0))
+SDI = board.MOSI
+CLK = board.SCLK
+n_leds = 100
+bright = 1.0
+
+print("Create the leds gateway");
+leds = adafruit_ws2801.WS2801(clock=CLK, data=SDI, n=n_leds, brightness=bright, auto_write=True)
+leds.fill((0x80, 0x40, 0))
+print("Leds filled")
+wait_seconds = 5.0
+print(f"Wait a bit {wait_seconds} seconds")
+time.sleep(wait_seconds)
+leds.fill((0, 0, 0))
+print("All done...")
 ```
+
+Also tried this one [https://tutorials-raspberrypi.com/how-to-control-a-raspberry-pi-ws2801-rgb-led-strip/](https://tutorials-raspberrypi.com/how-to-control-a-raspberry-pi-ws2801-rgb-led-strip/) which uses an older and deprecated Adafruit WS2801 library which 
+also works.
+
+Problems:
+* Initially had the wrong pin names in the script, nothing lit. I checked all the wiring and the colors, and was about to put an 
+oscilloscope on the outputs to check for signal when I stumbled across the correct names for the SCLK and MOSI pins and it worked.
