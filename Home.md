@@ -57,8 +57,23 @@ sudo chown `id -u`.`id -g` /dev/spidev0.*
 
 There are 3 strands of 25 12 mm LEDs, 60 mA per LED maximum, 4.5A when all 75 are lit full on white. The PSU is 5V 10A.
 
-# Host
+# Development and testing
 
 The initial plan is to run this on music-player, which is the PI-4. Maybe, if there is enough CPU a sound-to-light can be run.
 
 Use this from Adafruit: [https://github.com/adafruit/Adafruit_CircuitPython_WS2801](https://github.com/adafruit/Adafruit_CircuitPython_WS2801)
+
+Installed the Adafruit CircuitPython dependencies and the ws2801 library:
+```bash
+pip3 install adafruit-circuitpython-lis3dh
+sudo pip3 install adafruit-circuitpython-ws2801
+```
+
+Then I tried this script:
+```python
+import board
+import adafruit_ws2801
+
+leds = adafruit_ws2801.WS2801(board.D2, board.D0, 25)
+leds.fill((0x80, 0, 0))
+```
