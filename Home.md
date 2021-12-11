@@ -153,3 +153,77 @@ for ii in range(p.get_device_count()):
 Followed this with `recordtest.py` and recorded 10 seconds of audio to a WAV file and played it back successfully.
 
 ## FFT
+
+spicy and numpy require Fortran and C++ libraries, using pip3 doesn't work for there Raspberry, it doesn't get the required native
+libraries. So, get it for Debian like this:
+
+```bash
+sudo apt-get install python3-numpy
+sudo apt-get install python3-scipy
+```
+
+The first attempt, On the PI 4 achieve about 23 frames per second. It cannot keep up with the data rate. With NUM_SAMPLES of 1024 and
+SAMPLE_RATE 44.1K per second would need about 44.1K/1024 frames per second to keep up (about 43).
+
+Tested this by listening to various frequencies from an online tone generator. And just finding the maximum intensity bin and then the 
+value from the corresponding bin in the frequencies array.
+
+```python
+import time
+
+import numpy as np
+import pyaudio
+from numpy import linspace, frombuffer, amax, argmax
+from scipy import fft
+
+# Enable blip, beep, and reset debug output
+debug = True
+
+# This is the index of the microphone
+input_device_index = 2
+
+# Set up audio sampler -
+NUM_SAMPLES = 1024
+SAMPLING_RATE = 44100
+pa = pyaudio.PyAudio()
+stream = pa.open(format=pyaudio.paInt16,
+                 channels=1,
+                 rate=SAMPLING_RATE,
+                 input_device_index=input_device_index,
+                 input=True,
+                 frames_per_buffer=NUM_SAMPLES)
+
+print("Spectrum Analyzer working. Press CTRL-C to quit.")
+
+# Creates and array of NUM_SAMPLES/2 spread equally over the range
+# from 0 to half the sampling rate. Essentially these are the frequency bins
+# The frequency for any intensity value can be found by getting the
+# index of that intensity bin and looking up the value in the corresponding
+# bin in the frequencies array.
+frequencies = linspace(0.0, float(SAMPLING_RATE) / 2, num=NUM_SAMPLES // 2)
+
+reporting_interval = 1000
+counter = 0
+# Note: For Python3 use // when dividing int by int to get an int
+
+start_time = time.time()
+while True:
+    counter += 1
+    # Need to set exception on overflow false, because this cannot keep up
+    # with the data rate
+    data = stream.read(NUM_SAMPLES, exception_on_overflow=False)
+    audio_data = frombuffer(data, 'int16')
+    # Each data point is a signed 16 bit number, so we can normalize by dividing 32*1024
+    #normalized_data = audio_data / 32768.0
+    intensity = abs(fft(audio_data))[:NUM_SAMPLES // 2]
+    index_of_max = argmax(intensity)
+    max_intensity = intensity[index_of_max]
+    max_freq = frequencies[index_of_max]
+    if counter % reporting_interval == 0:
+        lap = time.time()
+        elapsed = lap - start_time
+        start_time = lap
+        loops_per_second = reporting_interval / elapsed
+        print("Elapsed time", elapsed, "Frames per second", loops_per_second)
+        #print(len(intensity), "Max intensity", max_intensity, "Max Freq", max_freq)
+```
