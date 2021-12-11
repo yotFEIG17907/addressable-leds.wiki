@@ -101,5 +101,53 @@ oscilloscope on the outputs to check for signal when I stumbled across the corre
 
 # Sound to Light
 
+Instead of doing FFT directly on the MP3 file it seems more flexible to attach a microphone to the PI and FFT on that, there are many examples of this. The values from the FFT will mapped to colors and displayed via the LED strands. There are a few examples of this.
+
 Useful Links:
 * [https://jared.geek.nz/2013/jan/sound-reactive-led-lights](https://jared.geek.nz/2013/jan/sound-reactive-led-lights)
+* [https://makersportal.com/blog/2018/8/23/recording-audio-on-the-raspberry-pi-with-python-and-a-usb-microphone](https://makersportal.com/blog/2018/8/23/recording-audio-on-the-raspberry-pi-with-python-and-a-usb-microphone)
+
+## Connecting the microphone and sampling sound
+
+Plug in the USB microphone then do this
+
+```bash
+lsusb -t
+```
+which will show this
+```
+pi@music-player:~/proj/leds/src $ lsusb -t
+/:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/4p, 5000M
+    |__ Port 2: Dev 5, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/1p, 480M
+    |__ Port 1: Dev 2, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 1: Dev 4, If 0, Class=Audio, Driver=snd-usb-audio, 12M
+        |__ Port 1: Dev 4, If 1, Class=Audio, Driver=snd-usb-audio, 12M
+        |__ Port 1: Dev 4, If 3, Class=Human Interface Device, Driver=usbhid, 12M
+```
+The "Class=Audio" indicates the microphone has been recognized.
+
+The package to use is `pyaudio`, this failed to install on the MAC, required libraries not found. I do not want to install these on the
+MAC and risk messing up OSX so will only install on the PI.
+
+```bash
+sudo apt-get install libportaudio0 libportaudio2 libportaudiocpp0 portaudio19-dev
+sudo pip3 install pyaudio
+```
+
+Using the Remote Editing feature in PyCharm, this is nice because it provides auto-completion even
+though the pyaudio package exists only on the PI/
+
+Test #1, this lists the available devices, there are a lot of them, include the "USB Lavalier Microphone" which
+is the one to use.
+
+```python
+import pyaudio
+p = pyaudio.PyAudio()
+for ii in range(p.get_device_count()):
+    print(p.get_device_info_by_index(ii).get('name'))
+```
+
+Followed this with `recordtest.py` and recorded 10 seconds of audio to a WAV file and played it back successfully.
+
+## FFT
