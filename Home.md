@@ -109,6 +109,7 @@ Useful Links:
 * [https://makersportal.com/blog/2018/8/23/recording-audio-on-the-raspberry-pi-with-python-and-a-usb-microphone](https://makersportal.com/blog/2018/8/23/recording-audio-on-the-raspberry-pi-with-python-and-a-usb-microphone)
 * [https://forums.raspberrypi.com/viewtopic.php?t=35838&start=25](https://forums.raspberrypi.com/viewtopic.php?t=35838&start=25)
 * FFT on sampled audio: [https://www.benchodroff.com/2017/02/18/using-a-raspberry-pi-with-a-microphone-to-hear-an-audio-alarm-using-fft-in-python/](https://www.benchodroff.com/2017/02/18/using-a-raspberry-pi-with-a-microphone-to-hear-an-audio-alarm-using-fft-in-python/)
+* Beat detector: [https://github.com/scheb/sound-to-light-osc](https://github.com/scheb/sound-to-light-osc)
 
 ## Connecting the microphone and sampling sound
 
