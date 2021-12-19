@@ -232,3 +232,11 @@ while True:
         print("Elapsed time", elapsed, "Frames per second", loops_per_second)
         #print(len(intensity), "Max intensity", max_intensity, "Max Freq", max_freq)
 ```
+
+# To run the main sound to light program
+
+```bash
+ssh music-player.local
+cd proj/leds/src
+python3 fftplusleds.py
+```
