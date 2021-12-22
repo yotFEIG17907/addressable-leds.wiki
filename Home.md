@@ -113,6 +113,7 @@ Useful Links:
 * FFT on sampled audio: [https://www.benchodroff.com/2017/02/18/using-a-raspberry-pi-with-a-microphone-to-hear-an-audio-alarm-using-fft-in-python/](https://www.benchodroff.com/2017/02/18/using-a-raspberry-pi-with-a-microphone-to-hear-an-audio-alarm-using-fft-in-python/)
 * Beat detector: [https://github.com/scheb/sound-to-light-osc](https://github.com/scheb/sound-to-light-osc)
 * [Scipy Peak Finder](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.find_peaks_cwt.html#scipy.signal.find_peaks_cwt)
+* [https://bitbucket.org/togiles/lightshowpi/src/master/py/fft.py](https://bitbucket.org/togiles/lightshowpi/src/master/py/fft.py)
 
 ## Connecting the microphone and sampling sound
 
