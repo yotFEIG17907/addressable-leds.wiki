@@ -243,6 +243,3 @@ cd proj/leds/src
 python3 fftplusleds.py
 ```
 
-## More changes
-
-Later, reduce the number of bins to 128, which is closer to the 100 LEDs. On reason to do 1024 or even 512 because don't need the resolution.
