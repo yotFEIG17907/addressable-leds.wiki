@@ -114,6 +114,7 @@ Useful Links:
 * Beat detector: [https://github.com/scheb/sound-to-light-osc](https://github.com/scheb/sound-to-light-osc)
 * [Scipy Peak Finder](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.find_peaks_cwt.html#scipy.signal.find_peaks_cwt)
 * [https://bitbucket.org/togiles/lightshowpi/src/master/py/fft.py](https://bitbucket.org/togiles/lightshowpi/src/master/py/fft.py)
+* Interesting student project: [https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2019/cnz5_ayu2_jyg9/cnz5_ayu2_jyg9/index.html](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2019/cnz5_ayu2_jyg9/cnz5_ayu2_jyg9/index.html)
 
 ## Connecting the microphone and sampling sound
 
@@ -160,7 +161,7 @@ Followed this with `recordtest.py` and recorded 10 seconds of audio to a WAV fil
 
 ## FFT
 
-spicy and numpy require Fortran and C++ libraries, using pip3 doesn't work for there Raspberry, it doesn't get the required native
+scipy and numpy require Fortran and C++ libraries, using pip3 doesn't work for there Raspberry, it doesn't get the required native
 libraries. So, get it for Debian like this:
 
 ```bash
@@ -168,7 +169,7 @@ sudo apt-get install python3-numpy
 sudo apt-get install python3-scipy
 ```
 
-The first attempt, On the PI 4 achieve about 23 frames per second. It cannot keep up with the data rate. With NUM_SAMPLES of 1024 and
+The first attempt, On the PI 4 achieved about 23 frames per second. It cannot keep up with the data rate. With NUM_SAMPLES of 1024 and
 SAMPLE_RATE 44.1K per second would need about 44.1K/1024 frames per second to keep up (about 43).
 
 Tested this by listening to various frequencies from an online tone generator. And just finding the maximum intensity bin and then the 
@@ -241,3 +242,7 @@ ssh music-player.local
 cd proj/leds/src
 python3 fftplusleds.py
 ```
+
+## More changes
+
+Later, reduce the number of bins to 128, which is closer to the 100 LEDs. On reason to do 1024 or even 512 because don't need the resolution.
