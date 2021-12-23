@@ -243,3 +243,7 @@ cd proj/leds/src
 python3 fftplusleds.py
 ```
 
+# Reaction Timer
+
+* Using interrupts for the PI: [https://raspi.tv/2013/how-to-use-interrupts-with-python-on-the-raspberry-pi-and-rpi-gpio](https://raspi.tv/2013/how-to-use-interrupts-with-python-on-the-raspberry-pi-and-rpi-gpio)
+
