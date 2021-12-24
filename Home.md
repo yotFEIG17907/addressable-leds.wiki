@@ -169,6 +169,10 @@ sudo apt-get install python3-numpy
 sudo apt-get install python3-scipy
 ```
 
+### Start frequency and Cut-off frequency
+
+The FFT covers the range from DC to half the sampling rate (about 22 kHz). The DC bin holds the mean of the signal, if the input audio is a pure sine wave then this should be zero, but it never is a pure sign wave so the mean is non-zero. This will bias the average used for peak detection, so the start frequency is set to around 100 Hz to eliminate this. And on the upper end music doesn't need frequencies that high, so cut it off at anything between 8 kHz and 14 kHz, whichever gives the best results.
+
 The first attempt, On the PI 4 achieved about 23 frames per second. It cannot keep up with the data rate. With NUM_SAMPLES of 1024 and
 SAMPLE_RATE 44.1K per second would need about 44.1K/1024 frames per second to keep up (about 43).
 
@@ -176,63 +180,9 @@ Tested this by listening to various frequencies from an online tone generator. A
 value from the corresponding bin in the frequencies array.
 
 ```python
-import time
 
-import numpy as np
-import pyaudio
-from numpy import linspace, frombuffer, amax, argmax
-from scipy import fft
+TBD TBD
 
-# Enable blip, beep, and reset debug output
-debug = True
-
-# This is the index of the microphone
-input_device_index = 2
-
-# Set up audio sampler -
-NUM_SAMPLES = 1024
-SAMPLING_RATE = 44100
-pa = pyaudio.PyAudio()
-stream = pa.open(format=pyaudio.paInt16,
-                 channels=1,
-                 rate=SAMPLING_RATE,
-                 input_device_index=input_device_index,
-                 input=True,
-                 frames_per_buffer=NUM_SAMPLES)
-
-print("Spectrum Analyzer working. Press CTRL-C to quit.")
-
-# Creates and array of NUM_SAMPLES/2 spread equally over the range
-# from 0 to half the sampling rate. Essentially these are the frequency bins
-# The frequency for any intensity value can be found by getting the
-# index of that intensity bin and looking up the value in the corresponding
-# bin in the frequencies array.
-frequencies = linspace(0.0, float(SAMPLING_RATE) / 2, num=NUM_SAMPLES // 2)
-
-reporting_interval = 1000
-counter = 0
-# Note: For Python3 use // when dividing int by int to get an int
-
-start_time = time.time()
-while True:
-    counter += 1
-    # Need to set exception on overflow false, because this cannot keep up
-    # with the data rate
-    data = stream.read(NUM_SAMPLES, exception_on_overflow=False)
-    audio_data = frombuffer(data, 'int16')
-    # Each data point is a signed 16 bit number, so we can normalize by dividing 32*1024
-    #normalized_data = audio_data / 32768.0
-    intensity = abs(fft(audio_data))[:NUM_SAMPLES // 2]
-    index_of_max = argmax(intensity)
-    max_intensity = intensity[index_of_max]
-    max_freq = frequencies[index_of_max]
-    if counter % reporting_interval == 0:
-        lap = time.time()
-        elapsed = lap - start_time
-        start_time = lap
-        loops_per_second = reporting_interval / elapsed
-        print("Elapsed time", elapsed, "Frames per second", loops_per_second)
-        #print(len(intensity), "Max intensity", max_intensity, "Max Freq", max_freq)
 ```
 
 # To run the main sound to light program
@@ -246,4 +196,8 @@ python3 fftplusleds.py
 # Reaction Timer
 
 * Using interrupts for the PI: [https://raspi.tv/2013/how-to-use-interrupts-with-python-on-the-raspberry-pi-and-rpi-gpio](https://raspi.tv/2013/how-to-use-interrupts-with-python-on-the-raspberry-pi-and-rpi-gpio)
+
+Count down, then start filling the strand with RED LEDs, stop when the first button push is detected. The sequence of filled LEDs increases one per millisecond; but Python cannot go that fast, so just use the strand of RED LEDs as an indicator and measure the reaction time using the system clock (time.time()).
+
+If a button press is detected during countdown then abort, and no one wins; flash the LEDs to indicate bad start.
 
