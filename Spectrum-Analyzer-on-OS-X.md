@@ -11,3 +11,24 @@ I'm using the instructions that installed HomeBrew, there is an alternative appr
 * Need to install HomeBrew ([https://brew.sh](https://brew.sh)
 * Then `brew install portaudio`
 * Then `pip install PyAudio`
+
+Then run this program to list the available input devices:
+
+```python
+import pyaudio
+p = pyaudio.PyAudio()
+for ii in range(p.get_device_count()):
+    print(f"Index {ii} : {p.get_device_info_by_index(ii).get('name')}")
+```
+
+And this outputs:
+
+```
+Index 0 : Built-in Microphone
+Index 1 : Built-in Output
+Index 2 : USB Lavalier Microphone
+Index 3 : Movavi Sound Grabber
+```
+
+Now we know the index to use.
+
