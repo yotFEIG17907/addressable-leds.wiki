@@ -2,6 +2,8 @@
 
 Want to develop the peak detection algorithm on the MAC where visual tools can be used to check what the programs are doing. Step 1 is to install PyAudio.
 
+Following this example: [https://www.youtube.com/watch?v=AShHJdSIxkY](https://www.youtube.com/watch?v=AShHJdSIxkY)
+
 ## Installing PyAudio
 
 Followed the instructions here; [https://medium.com/@wagnernoise/installing-pyaudio-on-macos-9a5557176c4d](https://medium.com/@wagnernoise/installing-pyaudio-on-macos-9a5557176c4d)
@@ -30,5 +32,4 @@ Index 2 : USB Lavalier Microphone
 Index 3 : Movavi Sound Grabber
 ```
 
-Now we know the index to use.
-
+This tells me that the index of the external microphone I want to use is #2, same as on the Raspberry PI.
