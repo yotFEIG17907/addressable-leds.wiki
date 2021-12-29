@@ -41,5 +41,8 @@ The visual representation confirmed what I see with the LED strands, the spectru
 Some links
 * [https://www.freecodecamp.org/news/use-python-to-detect-music-onsets/](https://www.freecodecamp.org/news/use-python-to-detect-music-onsets/)
 * [http://carlhenrik.com/COMSM0111/bin/dissertations/il8998.pdf](http://carlhenrik.com/COMSM0111/bin/dissertations/il8998.pdf)
+* [https://www.analyticsvidhya.com/blog/2018/02/audio-beat-tracking-for-music-information-retrieval/](https://www.analyticsvidhya.com/blog/2018/02/audio-beat-tracking-for-music-information-retrieval/)
 
-Python is too slow for this, cannot process all the data so missing some of the signal. Can see the using an online metronome, the display doesn't react to all the beats. And need to run stream.read with exception-on-overflow set False.
+Python on its own is too slow for this, cannot process all the data so missing some of the signal. Can see the using an online metronome, the display doesn't react to all the beats. And need to run stream.read with exception-on-overflow set False.
+
+Need to look at one of the C++ packages that Python can use to do the heavy lifting.
