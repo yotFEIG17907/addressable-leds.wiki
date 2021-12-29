@@ -43,6 +43,4 @@ Some links
 * [http://carlhenrik.com/COMSM0111/bin/dissertations/il8998.pdf](http://carlhenrik.com/COMSM0111/bin/dissertations/il8998.pdf)
 * [https://www.analyticsvidhya.com/blog/2018/02/audio-beat-tracking-for-music-information-retrieval/](https://www.analyticsvidhya.com/blog/2018/02/audio-beat-tracking-for-music-information-retrieval/)
 
-Python on its own is too slow for this, cannot process all the data so missing some of the signal. Can see the using an online metronome, the display doesn't react to all the beats. And need to run stream.read with exception-on-overflow set False.
-
-Need to look at one of the C++ packages that Python can use to do the heavy lifting.
+Python on its own is too slow for this, cannot process all the data so missing some of the signal. Can see the using an online metronome, the display doesn't react to all the beats. And need to run stream.read with exception-on-overflow set False. One approach that would work would be to analyze a music file offline and generate a beat timeline, then use that timeline synchronized with replay of the same file to control the LEDs; not as easy as processing a live stream from the microphone but doable in Python.
