@@ -33,3 +33,13 @@ Index 3 : Movavi Sound Grabber
 ```
 
 This tells me that the index of the external microphone I want to use is #2, same as on the Raspberry PI.
+
+# Music Analysis
+
+The visual representation confirmed what I see with the LED strands, the spectrum is pretty must constant over the entire frequency range, there are no significant peaks for most music sources and certainly nothing that picks out the beats. I realize now that what I want is to have LEDs that flicker to the beat and the FFT is only part way there; but the FFT needs to be analyzed further to pick out the beats, I need "onset" detection.
+
+Some links
+* [https://www.freecodecamp.org/news/use-python-to-detect-music-onsets/](https://www.freecodecamp.org/news/use-python-to-detect-music-onsets/)
+* [http://carlhenrik.com/COMSM0111/bin/dissertations/il8998.pdf](http://carlhenrik.com/COMSM0111/bin/dissertations/il8998.pdf)
+
+Python is too slow for this, cannot process all the data so missing some of the signal. Can see the using an online metronome, the display doesn't react to all the beats. And need to run stream.read with exception-on-overflow set False.
